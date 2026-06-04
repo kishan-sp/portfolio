@@ -8,6 +8,18 @@
     <meta name="description" content="Kishan Patel's professional portfolio showcasing prompt engineering, vibe coding skills, and innovative projects.">
     <!-- Tailwind CSS CDN for utility-first styling -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              // Custom colors if needed, though we rely on arbitrary values below
+            }
+          }
+        }
+      }
+    </script>
     <!-- Poppins Font from Google Fonts for modern typography -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -18,6 +30,13 @@
             -moz-osx-font-smoothing: grayscale;
             background-color: #FFFCF2; /* Creamy White - Lightest from linked palette for overall background */
             color: #252422; /* Darkest Gray/Black from linked palette for primary text */
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark mode overrides for body */
+        html.dark body {
+            background-color: #1a1a1a;
+            color: #f3f4f6;
         }
 
         /* Custom scrollbar styling for a minimalist, stark appearance */
@@ -27,9 +46,15 @@
         ::-webkit-scrollbar-track {
             background: #CCC5B9; /* Light Grayish Brown from linked palette for the track */
         }
+        html.dark ::-webkit-scrollbar-track {
+            background: #333;
+        }
         ::-webkit-scrollbar-thumb {
             background: #FFD670; /* User's New Highlight - Pastel Yellow for the thumb */
             border-radius: 0; /* Sharp corners */
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #eb5e28;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #7BDFF2; /* User's "Secondary" - Pastel Blue on hover */
@@ -42,7 +67,14 @@
             border: 4px solid #252422; /* Standard brutalist border */
             box-shadow: 10px 10px 0px #252422; /* Standard brutalist shadow */
             border-radius: 8px; /* Slightly rounded corners */
-            /* No transition or hover transform here, keeping the section static */
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        html.dark .neo-brutal-section-container {
+            background-color: #252422;
+            border-color: #CCC5B9;
+            box-shadow: 10px 10px 0px #FFD670;
+            color: #FFFCF2;
         }
 
         /* Neo-Brutalism Card/Block Style */
@@ -56,9 +88,20 @@
             color: #252422; /* Updated for better contrast on cards */
         }
 
+        html.dark .neo-brutal-card {
+            background-color: #403D39;
+            border-color: #FFD670;
+            box-shadow: 10px 10px 0px #eb5e28;
+            color: #FFFCF2;
+        }
+
         .neo-brutal-card:hover {
             transform: translate(-2px, -2px); /* Slight shift on hover */
             box-shadow: 12px 12px 0px #252422; /* Enlarged shadow on hover */
+        }
+
+        html.dark .neo-brutal-card:hover {
+            box-shadow: 12px 12px 0px #eb5e28;
         }
 
         /* Neo-Brutalism Button Style */
@@ -71,10 +114,22 @@
             color: #252422; /* Darkest Gray/Black from linked palette for button text */
         }
 
+        html.dark .neo-brutal-button {
+            background-color: #eb5e28;
+            border-color: #FFFCF2;
+            box-shadow: 8px 8px 0px #FFD670;
+            color: #FFFCF2;
+        }
+
         .neo-brutal-button:hover {
             transform: translate(-2px, -2px); /* Slight shift on hover */
             box-shadow: 10px 10px 0px #252422; /* Enlarged shadow on hover */
             background-color: #7BDFF2; /* User's "Secondary" - Pastel Blue on hover */
+        }
+
+        html.dark .neo-brutal-button:hover {
+            box-shadow: 10px 10px 0px #FFD670;
+            background-color: #FF9770;
         }
 
         /* Text selection highlight (retained from previous versions) */
@@ -91,33 +146,78 @@
         h1, h2, h3, h4 {
             font-weight: 800; /* Ensure headings are bold */
         }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        /* Scroll reveal animations */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- Header Section: Stark and functional -->
-    <header class="py-6 border-b-4 border-[#252422] bg-[#FFFCF2]">
+    <header class="py-6 border-b-4 border-[#252422] dark:border-[#CCC5B9] bg-[#FFFCF2] dark:bg-[#1a1a1a] transition-colors duration-300">
         <nav class="container mx-auto px-4 flex justify-between items-center">
-            <h1 class="text-3xl font-extrabold text-[#252422]">Kishan Patel</h1>
+            <h1 class="text-3xl font-extrabold text-[#252422] dark:text-[#f3f4f6]">Kishan Patel</h1>
             <!-- Desktop Navigation Links -->
-            <ul class="hidden md:flex space-x-6">
-                <li><a href="#about" class="text-[#252422] hover:text-[#FFD670] transition duration-200 font-bold">About</a></li>
-                <li><a href="#skills" class="text-[#252422] hover:text-[#FFD670] transition duration-200 font-bold">Skills</a></li>
-                <li><a href="#projects" class="text-[#252422] hover:text-[#FFD670] transition duration-200 font-bold">Projects</a></li>
-                <li><a href="#contact" class="text-[#252422] hover:text-[#FFD670] transition duration-200 font-bold">Contact</a></li>
+            <ul class="hidden md:flex space-x-6 items-center">
+                <li><a href="#about" class="text-[#252422] dark:text-[#CCC5B9] hover:text-[#FFD670] dark:hover:text-[#FFD670] transition duration-200 font-bold">About</a></li>
+                <li><a href="#skills" class="text-[#252422] dark:text-[#CCC5B9] hover:text-[#FFD670] dark:hover:text-[#FFD670] transition duration-200 font-bold">Skills</a></li>
+                <li><a href="#projects" class="text-[#252422] dark:text-[#CCC5B9] hover:text-[#FFD670] dark:hover:text-[#FFD670] transition duration-200 font-bold">Projects</a></li>
+                <li><a href="#contact" class="text-[#252422] dark:text-[#CCC5B9] hover:text-[#FFD670] dark:hover:text-[#FFD670] transition duration-200 font-bold">Contact</a></li>
+                <li>
+                    <button onclick="toggleDarkMode()" class="p-2 neo-brutal-button !border-2 !shadow-[4px_4px_0px_#252422] dark:!shadow-[4px_4px_0px_#FFD670] flex items-center justify-center focus:outline-none" aria-label="Toggle Dark Mode">
+                        <svg id="theme-icon-dark" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="theme-icon-light" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 2.32a1 1 0 011.415 0l.708.707a1 1 0 01-1.414 1.415l-.708-.707a1 1 0 010-1.415zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-2.32 4.22a1 1 0 010 1.415l-.707.708a1 1 0 01-1.415-1.414l.707-.708a1 1 0 011.415 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-2.32a1 1 0 01-1.415 0l-.708-.707a1 1 0 011.414-1.415l.708.707a1 1 0 010 1.415zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm2.32-4.22a1 1 0 010-1.415l.707-.708a1 1 0 011.415 1.414l-.707.708a1 1 0 01-1.415 0zM10 5a5 5 0 100 10 5 5 0 000-10z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </li>
             </ul>
-            <!-- Mobile Menu Button (Hamburger Icon) -->
-            <button class="md:hidden text-[#252422] focus:outline-none" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-            </button>
+            <div class="md:hidden flex items-center space-x-4">
+                <button onclick="toggleDarkMode()" class="p-2 neo-brutal-button !border-2 !shadow-[4px_4px_0px_#252422] dark:!shadow-[4px_4px_0px_#FFD670] flex items-center justify-center focus:outline-none" aria-label="Toggle Dark Mode">
+                    <svg id="theme-icon-dark-mobile" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-icon-light-mobile" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 2.32a1 1 0 011.415 0l.708.707a1 1 0 01-1.414 1.415l-.708-.707a1 1 0 010-1.415zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-2.32 4.22a1 1 0 010 1.415l-.707.708a1 1 0 01-1.415-1.414l.707-.708a1 1 0 011.415 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4.22-2.32a1 1 0 01-1.415 0l-.708-.707a1 1 0 011.414-1.415l.708.707a1 1 0 010 1.415zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm2.32-4.22a1 1 0 010-1.415l.707-.708a1 1 0 011.415 1.414l-.707.708a1 1 0 01-1.415 0zM10 5a5 5 0 100 10 5 5 0 000-10z" clip-rule="evenodd"></path></svg>
+                </button>
+                <!-- Mobile Menu Button (Hamburger Icon) -->
+                <button class="text-[#252422] dark:text-[#f3f4f6] focus:outline-none" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
         </nav>
         <!-- Mobile Menu Overlay (hidden by default, toggled by JS) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#FFFCF2] mt-4 mx-4 border-4 border-[#252422] shadow-lg rounded-lg">
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FFFCF2] dark:bg-[#252422] mt-4 mx-4 border-4 border-[#252422] dark:border-[#CCC5B9] shadow-lg rounded-lg">
             <ul class="flex flex-col p-4 space-y-2">
-                <li><a href="#about" class="block py-2 px-3 text-[#252422] hover:bg-[#CCC5B9] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">About</a></li>
-                <li><a href="#skills" class="block py-2 px-3 text-[#252422] hover:bg-[#CCC5B9] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">Skills</a></li>
-                <li><a href="#projects" class="block py-2 px-3 text-[#252422] hover:bg-[#CCC5B9] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">Projects</a></li>
-                <li><a href="#contact" class="block py-2 px-3 text-[#252422] hover:bg-[#CCC5B9] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">Contact</a></li>
+                <li><a href="#about" class="block py-2 px-3 text-[#252422] dark:text-[#CCC5B9] hover:bg-[#CCC5B9] dark:hover:bg-[#403D39] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">About</a></li>
+                <li><a href="#skills" class="block py-2 px-3 text-[#252422] dark:text-[#CCC5B9] hover:bg-[#CCC5B9] dark:hover:bg-[#403D39] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">Skills</a></li>
+                <li><a href="#projects" class="block py-2 px-3 text-[#252422] dark:text-[#CCC5B9] hover:bg-[#CCC5B9] dark:hover:bg-[#403D39] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">Projects</a></li>
+                <li><a href="#contact" class="block py-2 px-3 text-[#252422] dark:text-[#CCC5B9] hover:bg-[#CCC5B9] dark:hover:bg-[#403D39] rounded-md transition duration-200 font-bold" onclick="toggleMobileMenu()">Contact</a></li>
             </ul>
         </div>
     </header>
@@ -131,9 +231,9 @@
                 <img src="me1.jpg" alt="Kishan Patel Avatar" class="rounded-full mx-auto mb-4 neo-brutal-button p-2 w-48 h-48 object-cover border-none" loading="lazy">
             </div>
             <h2 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4 animate-fade-in-up">
-                Crafting intelligent solutions, user experiences, and <span class="text-[#FFD670]">innovative projects</span>.
+                Crafting intelligent solutions, user experiences, and <span class="text-[#FFD670] dark:text-[#eb5e28]">innovative projects</span>.
             </h2>
-            <p class="text-xl md:text-2xl text-[#403D39] max-w-3xl mx-auto mb-8 animate-fade-in-up delay-100">
+            <p class="text-xl md:text-2xl text-[#403D39] dark:text-[#CCC5B9] max-w-3xl mx-auto mb-8 animate-fade-in-up delay-100">
                 A passionate developer showcasing prompt engineering and vibe coding skills.
             </p>
             <a href="#projects" class="inline-block neo-brutal-button font-bold py-3 px-8 text-lg animate-fade-in-up delay-200" aria-label="View My Work">
@@ -142,29 +242,29 @@
         </section>
 
         <!-- About Section (Hobbies): Structured and impactful (now a static container) -->
-        <section id="about" class="py-12 neo-brutal-section-container">
-            <h3 class="text-4xl font-extrabold text-center mb-12 text-[#FFD670]">ABOUT ME & HOBBIES</h3>
+        <section id="about" class="py-12 neo-brutal-section-container reveal-on-scroll">
+            <h3 class="text-4xl font-extrabold text-center mb-12 text-[#FFD670] dark:text-[#eb5e28]">ABOUT ME & HOBBIES</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-8">
                 <!-- Hobby Card 1: Sketching (individual card, retains animation) -->
-                <div class="neo-brutal-card p-8">
+                <div class="neo-brutal-card p-8 reveal-on-scroll">
                     <h4 class="text-2xl font-bold mb-4">🎨 SKETCHING</h4>
-                    <p class="text-[#252422]">
+                    <p class="text-[#252422] dark:text-[#FFFCF2]">
                         I find immense joy and relaxation in sketching. It's a fantastic way to express creativity and
                         observe the world in detail. From quick doodles to intricate designs, the pencil and paper are my happy place.
                     </p>
                 </div>
                 <!-- Hobby Card 2: Singing (individual card, retains animation) -->
-                <div class="neo-brutal-card p-8">
+                <div class="neo-brutal-card p-8 reveal-on-scroll" style="transition-delay: 100ms;">
                     <h4 class="text-2xl font-bold mb-4">🎤 SINGING</h4>
-                    <p class="text-[#252422]">
+                    <p class="text-[#252422] dark:text-[#FFFCF2]">
                         Singing is another passion that allows me to connect with emotions and art. Whether it's
                         karaoke nights or just humming along to my favorite tunes, music is a constant companion.
                     </p>
                 </div>
                 <!-- Hobby Card 3: Learning New Things (Architecture) (individual card, retains animation) -->
-                <div class="neo-brutal-card p-8">
+                <div class="neo-brutal-card p-8 reveal-on-scroll" style="transition-delay: 200ms;">
                     <h4 class="text-2xl font-bold mb-4">📚 LEARNING & ARCHITECTURE</h4>
-                    <p class="text-[#252422]">
+                    <p class="text-[#252422] dark:text-[#FFFCF2]">
                         I have an insatiable curiosity for learning. Currently, I'm deeply fascinated by architecture
                         — its history, design principles, and how it shapes our environment. Exploring new concepts is a continuous journey.
                     </p>
@@ -173,93 +273,93 @@
         </section>
 
         <!-- Skills Section: Clear and distinct (now a static container) -->
-        <section id="skills" class="py-12 neo-brutal-section-container">
-            <h3 class="text-4xl font-extrabold text-center mb-12 text-[#FFD670]">MY SKILLS</h3>
+        <section id="skills" class="py-12 neo-brutal-section-container reveal-on-scroll">
+            <h3 class="text-4xl font-extrabold text-center mb-12 text-[#FFD670] dark:text-[#eb5e28]">MY SKILLS</h3>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-8">
                 <!-- Skill Card: Prompt Engineering (individual card, retains animation) -->
-                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem]">
+                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem] reveal-on-scroll">
                     <p class="text-xl font-bold">💡 PROMPT ENGINEERING</p>
                 </div>
                 <!-- Skill Card: C++ (individual card, retains animation) -->
-                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem]">
+                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem] reveal-on-scroll" style="transition-delay: 50ms;">
                     <p class="text-xl font-bold">💻 C++</p>
                 </div>
                 <!-- Skill Card: Python (individual card, retains animation) -->
-                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem]">
+                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem] reveal-on-scroll" style="transition-delay: 100ms;">
                     <p class="text-xl font-bold">🐍 PYTHON</p>
                 </div>
                 <!-- Skill Card: HTML (individual card, retains animation) -->
-                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem]">
+                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem] reveal-on-scroll" style="transition-delay: 150ms;">
                     <p class="text-xl font-bold">🌐 HTML</p>
                 </div>
                 <!-- Skill Card: CSS (individual card, retains animation) -->
-                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem]">
+                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem] reveal-on-scroll" style="transition-delay: 200ms;">
                     <p class="text-xl font-bold">🎨 CSS</p>
                 </div>
                 <!-- Skill Card: JavaScript (individual card, retains animation) -->
-                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem]">
+                <div class="neo-brutal-card p-6 text-center flex items-center justify-center min-h-[8rem] reveal-on-scroll" style="transition-delay: 250ms;">
                     <p class="text-xl font-bold">🚀 JAVASCRIPT</p>
                 </div>
             </div>
         </section>
 
         <!-- Projects Section: Prominent and well-defined (now a static container) -->
-        <section id="projects" class="py-12 neo-brutal-section-container">
-            <h3 class="text-4xl font-extrabold text-center mb-12 text-[#FFD670]">MY PROJECTS</h3>
+        <section id="projects" class="py-12 neo-brutal-section-container reveal-on-scroll">
+            <h3 class="text-4xl font-extrabold text-center mb-12 text-[#FFD670] dark:text-[#eb5e28]">MY PROJECTS</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-8">
                 <!-- Current Working Project: UNIBUD Dashboard (individual card, retains animation) -->
-                <div class="neo-brutal-card p-8 border-t-4 border-[#FFD670]">
+                <div class="neo-brutal-card p-8 border-t-4 border-[#FFD670] dark:border-[#eb5e28] reveal-on-scroll">
                     <h4 class="text-3xl font-bold mb-4">🔥 CURRENT PROJECT: UNIBUD DASHBOARD</h4>
-                    <p class="text-[#252422]">
+                    <p class="text-[#252422] dark:text-[#FFFCF2]">
                         I am currently dedicating my efforts to the **UNIBUD Dashboard**, a dynamic and intuitive platform
                         designed to streamline various university-related tasks for students and faculty. This project involves
                         advanced frontend development and robust backend integration, aiming to enhance the overall
                         campus experience. It's a perfect showcase of my ability to build complex, user-centric applications.
                     </p>
-                    <a href="#" class="text-[#FFD670] hover:underline font-bold">LEARN MORE (LINK TO PROJECT DETAILS/REPO COMING SOON!)</a>
+                    <a href="#" class="text-[#FFD670] dark:text-[#eb5e28] hover:underline font-bold">LEARN MORE (LINK TO PROJECT DETAILS/REPO COMING SOON!)</a>
                 </div>
 
                 <!-- Past Project Example 1 (individual card, retains animation) -->
-                <div class="neo-brutal-card p-8">
+                <div class="neo-brutal-card p-8 reveal-on-scroll" style="transition-delay: 100ms;">
                     <h4 class="text-2xl font-bold mb-4">PROJECT TITLE 1: INTERACTIVE DATA VISUALIZATION</h4>
-                    <p class="text-[#252422]">
+                    <p class="text-[#252422] dark:text-[#FFFCF2]">
                         Developed an interactive web application for visualizing complex datasets. Utilized JavaScript
                         libraries like D3.js to create dynamic charts and graphs, providing users with insightful data
                         exploration capabilities. Demonstrated strong front-end development and data handling skills.
                     </p>
-                    <a href="#" class="text-[#FFD670] hover:underline font-bold">VIEW PROJECT (PLACEHOLDER)</a>
+                    <a href="#" class="text-[#FFD670] dark:text-[#eb5e28] hover:underline font-bold">VIEW PROJECT (PLACEHOLDER)</a>
                 </div>
 
                 <!-- Past Project Example 2 (individual card, retains animation) -->
-                <div class="neo-brutal-card p-8">
+                <div class="neo-brutal-card p-8 reveal-on-scroll" style="transition-delay: 200ms;">
                     <h4 class="text-2xl font-bold mb-4">PROJECT TITLE 2: AI-POWERED TEXT SUMMARIZER</h4>
-                    <p class="text-[#252422]">
+                    <p class="text-[#252422] dark:text-[#FFFCF2]">
                         Built a Python-based tool that leverages natural language processing (NLP) to summarize long texts
                         into concise abstracts. Showcased proficiency in Python, NLP techniques, and API integration.
                         This project highlighted my prompt engineering skills in fine-tuning summarization models.
                     </p>
-                    <a href="#" class="text-[#FFD670] hover:underline font-bold">VIEW PROJECT (PLACEHOLDER)</a>
+                    <a href="#" class="text-[#FFD670] dark:text-[#eb5e28] hover:underline font-bold">VIEW PROJECT (PLACEHOLDER)</a>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section: Direct and functional (now a static container) -->
-        <section id="contact" class="text-center py-12 neo-brutal-section-container">
-            <h3 class="text-4xl font-extrabold mb-8 text-[#FFD670]">GET IN TOUCH</h3>
-            <p class="text-xl text-[#403D39] mb-6">
+        <section id="contact" class="text-center py-12 neo-brutal-section-container reveal-on-scroll">
+            <h3 class="text-4xl font-extrabold mb-8 text-[#FFD670] dark:text-[#eb5e28]">GET IN TOUCH</h3>
+            <p class="text-xl text-[#403D39] dark:text-[#CCC5B9] mb-6">
                 I'm always open to new opportunities and collaborations. Feel free to reach out!
             </p>
             <a href="mailto:your.email@example.com" class="inline-block neo-brutal-button font-bold py-3 px-8 text-lg" aria-label="Email Kishan Patel">
                 EMAIL ME
             </a>
             <!-- Social media icons section (placeholders) -->
-            <div class="flex justify-center space-x-6 mt-8 text-[#403D39] text-3xl">
+            <div class="flex justify-center space-x-6 mt-8 text-[#403D39] dark:text-[#CCC5B9] text-3xl">
                 <!-- Placeholder for LinkedIn icon -->
-                <a href="#" class="hover:text-[#FFD670] transition duration-300" aria-label="LinkedIn Profile">
+                <a href="#" class="hover:text-[#FFD670] dark:hover:text-[#eb5e28] transition duration-300" aria-label="LinkedIn Profile">
                     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 110-4 2 2 0 010 4z"></path></svg>
                 </a>
                 <!-- Placeholder for GitHub icon -->
-                <a href="#" class="hover:text-[#FFD670] transition duration-300" aria-label="GitHub Profile">
+                <a href="#" class="hover:text-[#FFD670] dark:hover:text-[#eb5e28] transition duration-300" aria-label="GitHub Profile">
                     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.419 2.865 8.167 6.839 9.488.499.092.682-.217.682-.483 0-.237-.008-.867-.013-1.7-2.782.604-3.369-1.341-3.369-1.341-.454-1.15-.11-1.458-.11-1.458.37-.25.028-.245.028-.245.41.029.623.422.623.422.365.622.954.442 1.187.338.037-.26.142-.442.257-.544-2.646-.301-5.432-1.323-5.432-5.889 0-1.3.465-2.36 1.232-3.197-.123-.301-.535-1.517.117-3.155 0 0 1-.32 3.27.123.94-.26 1.94-.391 2.94-.391 1 0 2 .131 2.94.391 2.27-1.443 3.27-.123 3.27-.123.652 1.638.24 2.854.118 3.155.77.837 1.232 1.897 1.232 3.197 0 4.577-2.787 5.586-5.439 5.877.143.122.271.364.271.735 0 1.055-.009 1.905-.009 2.164 0 .265.18.577.688.483C19.135 20.165 22 16.419 22 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"></path></svg>
                 </a>
             </div>
@@ -268,7 +368,7 @@
     </main>
 
     <!-- Footer Section: Simple and functional -->
-    <footer class="bg-[#252422] text-[#CCC5B9] py-6 text-center border-t-4 border-[#252422]">
+    <footer class="bg-[#252422] text-[#CCC5B9] py-6 text-center border-t-4 border-[#252422] dark:border-[#CCC5B9]">
         <p>&copy; 2025 KISHAN PATEL. ALL RIGHTS RESERVED. BUILT WITH ❤️ AND VIBE CODING.</p>
     </footer>
 
@@ -278,6 +378,67 @@
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden'); // Toggles the 'hidden' class to show/hide the menu
         }
+
+        // Dark mode logic
+        const htmlEl = document.documentElement;
+        const iconDark = document.getElementById('theme-icon-dark');
+        const iconLight = document.getElementById('theme-icon-light');
+        const iconDarkMobile = document.getElementById('theme-icon-dark-mobile');
+        const iconLightMobile = document.getElementById('theme-icon-light-mobile');
+
+        // Check local storage or system preference on load
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+            iconDark.classList.remove('hidden');
+            iconLight.classList.add('hidden');
+            iconDarkMobile.classList.remove('hidden');
+            iconLightMobile.classList.add('hidden');
+        } else {
+            htmlEl.classList.remove('dark');
+            iconDark.classList.add('hidden');
+            iconLight.classList.remove('hidden');
+            iconDarkMobile.classList.add('hidden');
+            iconLightMobile.classList.remove('hidden');
+        }
+
+        function toggleDarkMode() {
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                localStorage.theme = 'light';
+                iconDark.classList.add('hidden');
+                iconLight.classList.remove('hidden');
+                iconDarkMobile.classList.add('hidden');
+                iconLightMobile.classList.remove('hidden');
+            } else {
+                htmlEl.classList.add('dark');
+                localStorage.theme = 'dark';
+                iconDark.classList.remove('hidden');
+                iconLight.classList.add('hidden');
+                iconDarkMobile.classList.remove('hidden');
+                iconLightMobile.classList.add('hidden');
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once revealed
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+            revealElements.forEach(el => observer.observe(el));
+        });
     </script>
 </body>
 </html>
